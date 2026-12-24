@@ -3,6 +3,7 @@ import { fileURLToPath } from 'url';
 import MiniCssExtractPlugin from 'mini-css-extract-plugin';
 import { PurgeCSSPlugin } from 'purgecss-webpack-plugin';
 import HtmlWebpackPlugin from 'html-webpack-plugin';
+import CopyWebpackPlugin from 'copy-webpack-plugin';
 import glob from 'glob-all';
 import autoprefixer from 'autoprefixer';
 
@@ -13,9 +14,9 @@ export default {
   entry: './src/index.js',
 
   output: {
-    path: path.resolve(__dirname, 'dist'),
+    path: path.resolve(__dirname, 'docs'),
     filename: 'js/bundle.[contenthash].js',
-    publicPath: '/', // <-- Clave para que /es/index.html encuentre /css/ y /js/
+    publicPath: '/',
     clean: true,
   },
 
@@ -74,14 +75,14 @@ export default {
   },
 
   plugins: [
-    // Página principal en inglés -> dist/index.html
+    // Página principal en inglés -> docs/index.html
     new HtmlWebpackPlugin({
       template: './src/index.html',
       filename: 'index.html',
       inject: 'body',
     }),
 
-    // Página en español -> dist/es/index.html
+    // Página en español -> docs/es/index.html
     new HtmlWebpackPlugin({
       template: './src/es/index.html',
       filename: 'es/index.html',
@@ -90,6 +91,26 @@ export default {
 
     new MiniCssExtractPlugin({
       filename: 'css/styles.[contenthash].css',
+    }),
+
+    // Copia sitemap.xml, robots.txt, meta.webp, favicons, .well-known, etc. a docs/
+    new CopyWebpackPlugin({
+      patterns: [
+        {
+          from: 'src',
+          to: '.',
+          noErrorOnMissing: true,
+          globOptions: {
+            ignore: [
+              '**/index.html',
+              '**/es/index.html',
+              '**/index.js',
+              '**/scss/**',
+              '**/js/**',
+            ],
+          },
+        },
+      ],
     }),
 
     new PurgeCSSPlugin({
