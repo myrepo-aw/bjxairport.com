@@ -393,9 +393,14 @@
                   <a href="javascript:void(0)" class="btn btn-bjx-primary btn-lg px-4 btn-hide-mobile scroll-link" data-scroll-target="#vuelos-live">
                     <i class="bi bi-search me-2"></i> Consultar vuelo
                   </a>
-                  <button type="button" class="btn btn-bjx-gold btn-lg px-4" data-bs-toggle="modal" data-bs-target="#redirectConfirmModal" data-redirect-url="https://www.aeropuerto-guanajuato.taxi/" data-redirect-title="Reservar Traslado VIP">
+                  <a href="https://www.aeropuerto-guanajuato.taxi/"
+                    class="btn btn-bjx-gold btn-lg px-4"
+                    data-bs-toggle="modal"
+                    data-bs-target="#redirectConfirmModal"
+                    data-redirect-url="https://www.aeropuerto-guanajuato.taxi/"
+                    data-redirect-title="Reservar Traslado VIP">
                     <i class="bi bi-car-front-fill me-2"></i> Reservar Transporte
-                  </button>
+                  </a>
                 </div>
               </div>
 
@@ -1112,11 +1117,11 @@
   <div class="modal fade" id="redirectConfirmModal" tabindex="-1" aria-labelledby="redirectConfirmLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content border-0 shadow-lg">
-        <div class="modal-header bg-warning text-dark">
+        <div class="modal-header text-white" style="background-color: #0f172a;">
           <strong class="modal-title h5 mb-0 d-block" id="redirectConfirmLabel">
             <i class="bi bi-box-arrow-up-right me-2"></i> <span id="redirectTitle">Redirección Externa</span>
           </strong>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
         </div>
         <div class="modal-body text-secondary p-4">
           <p class="mb-0">
@@ -1125,7 +1130,7 @@
         </div>
         <div class="modal-footer bg-light">
           <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancelar</button>
-          <button type="button" class="btn btn-warning btn-sm" id="confirmRedirectBtn" data-bs-dismiss="modal">Sí, Continuar</button>
+          <button type="button" class="btn text-white btn-sm" id="confirmRedirectBtn" style="background-color: #0f172a;">Sí, Continuar</button>
         </div>
       </div>
     </div>
