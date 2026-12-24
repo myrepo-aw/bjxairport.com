@@ -1,0 +1,22 @@
+{
+  "name": "Aeropuerto Internacional de Guanajuato (BJX)",
+  "short_name": "BJX Airport",
+  "description": "Informative guide for Guanajuato International Airport (BJX): flights, parking, transport, and terminal services.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "https://bjxairport.com/favicon-96x96.png",
+      "sizes": "96x96",
+      "type": "image/png"
+    },
+    {
+      "src": "https://bjxairport.com/favicon-180x180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

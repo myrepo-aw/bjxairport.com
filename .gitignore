@@ -1,0 +1,38 @@
+# Sistema Operativo (macOS / Windows)
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editores / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Dependencias y builds (por si usas Node/Sass/npm)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+dist/
+.cache/
+*.map
+
+# Variables de entorno y credenciales
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Logs y temporales
+logs/
+*.log
+*.tmp

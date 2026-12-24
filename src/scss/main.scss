@@ -1,0 +1,785 @@
+// ============================================================
+// Aeropuerto Internacional de Guanajuato (BJX)
+// Main Stylesheet - Rediseñado para mejor distribución espacial
+// ============================================================
+
+// ------------------------------------------------------------
+// 1. Configuración de Bootstrap y Variables del Tema
+// ------------------------------------------------------------
+
+// Sobreescritura de variables de Bootstrap ANTES de importar
+$primary: #0f172a;
+$warning: #f59e0b;
+$body-bg: #f8fafc;
+$body-color: #0f172a;
+
+// 1. Importar funciones y variables base de Bootstrap
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/utilities";
+
+// 2. Importar el resto del Framework y la API de utilidades
+@import "bootstrap/scss/bootstrap";
+@import "bootstrap/scss/utilities/api";
+
+// ------------------------------------------------------------
+// Tokens Específicos BJX
+// ------------------------------------------------------------
+$bjx-navy: #0f172a;
+$bjx-navy-light: #1e293b;
+$bjx-blue: #213d8a;
+$bjx-blue-light: #eff6ff;
+$bjx-amber: #f59e0b;
+$bjx-amber-dark: #d97706;
+
+$bjx-white: #ffffff;
+$bjx-slate-50: #f8fafc;
+$bjx-slate-100: #f1f5f9;
+$bjx-slate-200: #e2e8f0;
+$bjx-slate-300: #cbd5e1;
+$bjx-slate-400: #94a3b8;
+$bjx-slate-500: #64748b;
+$bjx-slate-600: #475569;
+
+$bjx-radius: 0.85rem;
+$bjx-radius-lg: 1.25rem;
+
+$bjx-shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.03);
+$bjx-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+
+// ------------------------------------------------------------
+// 2. Base Rules
+// ------------------------------------------------------------
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  min-width: 320px;
+  background-color: $bjx-slate-50;
+  color: $bjx-navy;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+// Helpers
+.bg-navy { background-color: $bjx-navy !important; }
+.bg-slate-100 { background-color: $bjx-slate-100 !important; }
+.bg-white-10 { background-color: rgba(255, 255, 255, 0.1) !important; }
+.border-white-20 { border-color: rgba(255, 255, 255, 0.15) !important; }
+.text-slate-300 { color: $bjx-slate-300 !important; }
+.fs-7 { font-size: 0.8rem; }
+
+// ------------------------------------------------------------
+// 3. Header & Navigation
+// ------------------------------------------------------------
+
+.header {
+  backdrop-filter: blur(12px);
+  background-color: rgba(15, 23, 42, 0.95) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.header__logo-badge {
+  background: $bjx-amber;
+  color: $bjx-navy;
+  font-weight: 900;
+  font-size: 0.85rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.4rem;
+  letter-spacing: 0.05em;
+}
+
+.header__logo-text {
+  display: block;
+  color: $bjx-white;
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1;
+}
+
+.header__logo-sub {
+  display: block;
+  color: $bjx-slate-400;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+.nav-link {
+  color: $bjx-slate-300 !important;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.5rem 0.75rem !important;
+  transition: color 0.2s ease;
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background-color: $bjx-amber;
+    transition: all 0.25s ease;
+    transform: translateX(-50%);
+  }
+
+  &:hover,
+  &.active {
+    color: $bjx-white !important;
+
+    &::after {
+      width: 60%;
+    }
+  }
+}
+
+.header__lang-switch {
+  .btn-outline-light {
+    border-color: rgba(255, 255, 255, 0.2);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.25rem 0.6rem;
+
+    &.active {
+      background-color: $bjx-amber;
+      border-color: $bjx-amber;
+      color: $bjx-navy;
+    }
+  }
+}
+
+// Custom Buttons
+.btn-bjx-primary {
+  background-color: $bjx-blue;
+  border-color: $bjx-blue;
+  color: $bjx-white;
+  font-weight: 700;
+  border-radius: $bjx-radius;
+  box-shadow: 0 4px 14px rgba(29, 78, 216, 0.25);
+
+  &:hover {
+    background-color: darken($bjx-blue, 6%);
+    border-color: darken($bjx-blue, 6%);
+    color: $bjx-white;
+  }
+}
+
+.btn-bjx-gold {
+  background-color: $bjx-amber;
+  border-color: $bjx-amber;
+  color: $bjx-navy;
+  font-weight: 700;
+  border-radius: $bjx-radius;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.25);
+
+  &:hover {
+    background-color: $bjx-amber-dark;
+    border-color: $bjx-amber-dark;
+    color: $bjx-white;
+  }
+}
+
+// ------------------------------------------------------------
+// 4. Hero Section
+// ------------------------------------------------------------
+
+.hero {
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+  border-bottom: 1px solid $bjx-slate-200;
+}
+
+.hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.9rem;
+  background: $bjx-white;
+  border: 1px solid $bjx-slate-200;
+  border-radius: 2rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: $bjx-slate-600;
+  box-shadow: $bjx-shadow-sm;
+
+  h1{
+    font-size: 0.85rem;
+    line-height: 0.85rem;
+    margin-bottom: 2px;
+  }
+}
+
+.hero__title {
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: $bjx-navy;
+}
+
+.hero__lead {
+  font-size: 1.125rem;
+  color: $bjx-slate-600;
+  line-height: 1.6;
+}
+
+.hero__airport-card {
+  background: $bjx-white;
+  border: 1px solid $bjx-slate-200;
+  border-radius: $bjx-radius-lg;
+  box-shadow: $bjx-shadow;
+}
+
+.airport-code {
+  font-size: 3.5rem;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  color: $bjx-navy;
+  line-height: 1;
+}
+
+// ------------------------------------------------------------
+// 5. Quick Actions Bar
+// ------------------------------------------------------------
+
+.quick-actions {
+  background: $bjx-white;
+  border-bottom: 1px solid $bjx-slate-200;
+}
+
+.quick-actions__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.quick-action {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem 1.25rem;
+  color: $bjx-navy;
+  text-decoration: none;
+  border-right: 1px solid $bjx-slate-200;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+
+  &:last-child {
+    border-right: 0;
+  }
+
+  &:hover {
+    background-color: $bjx-blue-light;
+
+    .quick-action__icon {
+      background: $bjx-blue;
+      color: $bjx-white;
+    }
+  }
+}
+
+.quick-action__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  background: $bjx-blue-light;
+  color: $bjx-blue;
+  border-radius: 0.75rem;
+  font-size: 1.35rem;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.quick-action__title {
+  display: block;
+  font-weight: 750;
+  font-size: 0.95rem;
+  line-height: 1.2;
+}
+
+.quick-action__description {
+  display: block;
+  font-size: 0.8rem;
+  color: $bjx-slate-500;
+  margin-top: 0.15rem;
+}
+
+@media (max-width: 991.98px) {
+  .quick-actions__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .quick-action {
+    border-bottom: 1px solid $bjx-slate-200;
+    &:nth-child(2) { border-right: 0; }
+  }
+}
+
+@media (max-width: 575.98px) {
+  .quick-actions__grid {
+    grid-template-columns: 1fr;
+  }
+  .quick-action {
+    border-right: 0;
+  }
+}
+
+// ------------------------------------------------------------
+// 6. Section & Cards Architecture
+// ------------------------------------------------------------
+
+.bjx-section {
+  padding: 8.5rem 0;
+}
+
+.hero,
+.bjx-section {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.bjx-section--white { background: $bjx-white; }
+.bjx-section--soft { background: $bjx-slate-50; }
+
+.section-heading {
+  max-width: 48rem;
+
+  h2 {
+    font-size: 2.25rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: $bjx-navy;
+  }
+
+  p {
+    color: $bjx-slate-600;
+    font-size: 1.08rem;
+    margin-top: 0.5rem;
+  }
+}
+
+.section-heading__eyebrow {
+  display: inline-block;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: $bjx-amber-dark;
+  background: rgba(245, 158, 11, 0.12);
+  padding: 0.25rem 0.75rem;
+  border-radius: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.bjx-card {
+  height: 100%;
+  padding: 2rem;
+  background: $bjx-white;
+  border: 1px solid $bjx-slate-200;
+  border-radius: $bjx-radius-lg;
+  box-shadow: $bjx-shadow-sm;
+
+  h3 {
+    font-size: 1.25rem;
+    font-weight: 750;
+    margin-bottom: 0.5rem;
+  }
+}
+
+.bjx-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: $bjx-blue-light;
+  color: $bjx-blue;
+  border-radius: 0.6rem;
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+// Flight Widget
+.flight-widget-card {
+  border-radius: $bjx-radius-lg;
+  background: $bjx-white;
+  box-shadow: $bjx-shadow;
+  border: 1px solid $bjx-slate-200;
+}
+
+.flight-iframe-wrapper {
+  width: 100%;
+  min-height: 560px;
+
+  iframe {
+    border: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .flight-iframe-wrapper {
+    min-height: 640px;
+  }
+}
+
+// Entity Lists & Grid Components
+.entity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.entity-item {
+  padding: 0.85rem 1rem;
+  background-color: $bjx-slate-50;
+  border: 1px solid $bjx-slate-200;
+  border-radius: 0.6rem;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    border-color: $bjx-blue;
+    transform: translateX(3px);
+  }
+}
+
+.entity-item__title {
+  font-weight: 800;
+  color: $bjx-navy;
+  font-size: 0.95rem;
+  line-height: 1.2;
+}
+
+.entity-item__meta {
+  font-size: 0.82rem;
+  color: $bjx-slate-600;
+  margin-top: 0.25rem;
+}
+
+// Cards de Taxis y Rentadoras
+.taxi-card {
+  padding: 0.9rem;
+  background: $bjx-slate-50;
+  border: 1px solid $bjx-slate-200;
+  border-radius: 0.6rem;
+  height: 100%;
+}
+
+.taxi-card__name {
+  font-weight: 800;
+  color: $bjx-navy;
+  font-size: 0.9rem;
+}
+
+.taxi-card__phone {
+  display: inline-block;
+  margin-top: 0.25rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: $bjx-blue;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.rental-card {
+  padding: 0.9rem;
+  background: $bjx-white;
+  border: 1px solid $bjx-slate-200;
+  border-left: 4px solid $bjx-blue;
+  border-radius: 0.6rem;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.02);
+  height: 100%;
+}
+
+.rental-card__brand {
+  display: block;
+  font-weight: 800;
+  color: $bjx-navy;
+  font-size: 0.95rem;
+}
+
+.rental-card__hours {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.78rem;
+  color: $bjx-slate-500;
+}
+
+// ------------------------------------------------------------
+// 7. Parking & CTA
+// ------------------------------------------------------------
+
+.parking-highlight {
+  background: linear-gradient(135deg, $bjx-navy 0%, $bjx-navy-light 100%);
+  color: $bjx-white;
+  border-radius: $bjx-radius-lg;
+  box-shadow: $bjx-shadow;
+
+  .display-number {
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: $bjx-amber;
+    line-height: 1;
+  }
+}
+
+.bjx-table-wrapper {
+  border: 1px solid $bjx-slate-200;
+  border-radius: $bjx-radius-lg;
+  overflow: hidden;
+  box-shadow: $bjx-shadow-sm;
+}
+
+.vip-cta {
+  background: linear-gradient(135deg, $bjx-navy 0%, #1e1b4b 100%);
+  color: $bjx-white;
+  padding: 2.75rem 2.5rem;
+  border-radius: $bjx-radius-lg;
+  box-shadow: $bjx-shadow;
+}
+
+// ------------------------------------------------------------
+// 8. FAQ & Footer
+// ------------------------------------------------------------
+
+.bjx-faq {
+  max-width: 52rem;
+  margin: 0 auto;
+
+  .accordion-button {
+    font-weight: 700;
+    color: $bjx-navy;
+    padding: 1.25rem 1.5rem;
+    border-radius: $bjx-radius !important;
+
+    &:not(.collapsed) {
+      background-color: $bjx-blue-light;
+      color: $bjx-blue;
+      box-shadow: none;
+    }
+  }
+
+  .accordion-body {
+    padding: 1.25rem 1.5rem;
+  }
+}
+
+.footer {
+  background: $bjx-navy;
+  color: $bjx-slate-300;
+  padding: 4.5rem 0 2rem;
+}
+
+.footer__bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 1.75rem;
+  margin-top: 3rem;
+  font-size: 0.85rem;
+}
+
+// Scroll Padding para evitar que el navbar tape las secciones al hacer click en los enlaces
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  
+  // Estilos del indicador activo de navegación (Scrollspy)
+  .nav-link {
+    color: $bjx-slate-300 !important;
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 0.5rem 0.75rem !important;
+    transition: color 0.2s ease;
+    position: relative;
+  
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background-color: $bjx-amber;
+      transition: all 0.25s ease;
+      transform: translateX(-50%);
+    }
+  
+    // Se activa automáticamente cuando Bootstrap aplica la clase .active
+    &:hover,
+    &.active {
+      color: $bjx-white !important;
+  
+      &::after {
+        width: 80%;
+      }
+    }
+  }
+  
+  // Ajuste para el mapa de OpenStreetMap Leaflet
+  #bjx-map {
+    border-radius: $bjx-radius;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  // ------------------------------------------------------------
+// Layout App (Sidebar Vertical + Main Content)
+// ------------------------------------------------------------
+
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+  }
+  
+  // Estilo del Sidebar
+  .sidebar {
+    width: 320px;
+    flex-shrink: 0;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+  
+    @media (min-width: 992px) {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 1030;
+      height: 100vh;
+    }
+  }
+  
+  .main-wrapper {
+    flex-grow: 1;
+    width: 100%;
+  
+    @media (min-width: 992px) {
+      margin-left: 320px; // Hace espacio exacto para el Sidebar fijo
+      width: calc(100% - 320px);
+    }
+  }
+  
+  // Estilos de los links en el Sidebar Vertical
+  .sidebar__nav {
+    .nav-link {
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.75rem 1rem !important;
+      border-radius: $bjx-radius;
+      transition: all 0.2s ease;
+  
+      // Quitamos la barra inferior del estilo horizontal anterior
+      &::after {
+        display: none !important;
+      }
+  
+      &:hover {
+        background-color: rgba(255, 255, 255, 0.08);
+        color: $bjx-white !important;
+        transform: translateX(4px);
+      }
+  
+      &.active {
+        background-color: $bjx-blue !important;
+        color: $bjx-white !important;
+        font-weight: 700;
+        box-shadow: 0 4px 12px rgba(29, 78, 216, 0.3);
+      }
+    }
+  }
+  
+  // Contenedores amplios para aprovechar el espacio libre a la derecha
+  @media (min-width: 992px) {
+    .container-fluid {
+      max-width: 1320px;
+    }
+  }
+
+  // ------------------------------------------------------------
+// Ajustes específicos solicitados
+// ------------------------------------------------------------
+
+// 1. Mantener footer al fondo sin espacio blanco inferior
+.main-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+
+  main {
+    flex: 1 0 auto;
+  }
+}
+
+// 2. Sección compacta para reporte de datos
+.bjx-section--compact {
+  min-height: auto !important;
+  padding: 4.5rem 0 !important;
+}
+
+// 3. Altura independiente para tarjetas específicas
+.bjx-card--auto {
+  height: auto !important;
+}
+
+// 4. Evitar salto de línea en precios del tarifario móvil
+.bjx-table {
+  td.price-cell,
+  th.price-cell {
+    white-space: nowrap !important;
+    width: 1%;
+  }
+
+  @media (max-width: 575.98px) {
+    td, th {
+      padding-left: 0.75rem;
+      padding-right: 0.75rem;
+      font-size: 0.9rem;
+    }
+  }
+}
+
+// 5. Garantizar que el Modal Legal quede siempre sobre el sidebar y backdrop
+.modal {
+  z-index: 1065 !important;
+}
+.modal-backdrop {
+  z-index: 1060 !important;
+}
+
+@media (max-width: 991.98px) {
+  .btn-hide-mobile {
+    display: none !important;
+  }
+}
+
+/* Alternancia automática de fondos en móvil al ocultar #vuelos-live */
+@media (max-width: 991.98px) {
+  .btn-hide-mobile {
+    display: none !important;
+  }
+
+  /* Secciones que en desktop eran blancas pasan a gris suave en mobile */
+  #estacionamiento,
+  #ubicacion,
+  #compras-restaurantes,
+  #reportar-actualizacion {
+    background-color: #f8fafc !important;
+  }
+
+  /* Secciones que en desktop eran grises pasan a blanco en mobile */
+  #transporte,
+  #servicios,
+  #faq {
+    background-color: #ffffff !important;
+  }
+}
