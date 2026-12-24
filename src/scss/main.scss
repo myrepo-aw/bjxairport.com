@@ -657,6 +657,22 @@ html {
       z-index: 1030;
       height: 100vh;
     }
+
+    // En mobile, permitir scroll en el contenido del offcanvas
+    @media (max-width: 991.98px) {
+      &.offcanvas {
+        overflow-y: auto;
+        
+        .offcanvas-header {
+          flex-shrink: 0;
+        }
+        
+        .sidebar__content {
+          overflow-y: auto;
+          max-height: calc(100vh - 70px); // Altura del offcanvas header
+        }
+      }
+    }
   }
   
   .main-wrapper {

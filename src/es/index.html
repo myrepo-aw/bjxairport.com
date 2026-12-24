@@ -373,7 +373,7 @@
         <!-- HERO SECTION -->
         <section class="hero py-5 py-lg-6 d-flex align-items-center">
           <div class="container-fluid px-lg-5 hero__content align-items-center">
-            <div class="row align-items-center justify-content-center g-5">
+            <div class="row align-items-center justify-content-center g-md-5">
 
               <div class="col-lg-7">
                 <div class="hero__badge mb-3">
@@ -389,13 +389,13 @@
                   Consulte en tiempo real las operaciones de vuelos, itinerarios de salidas y llegadas, tarifas del estacionamiento y servicios de transporte autorizado en la terminal.
                 </p>
 
-                <div class="hero__actions d-flex flex-wrap gap-3">
-                  <a href="#vuelos-live" class="btn btn-bjx-primary btn-lg px-4 btn-hide-mobile">
+                <div class="hero__actions d-flex flex-wrap gap-3 mb-4 mb-md-0">
+                  <a href="javascript:void(0)" class="btn btn-bjx-primary btn-lg px-4 btn-hide-mobile scroll-link" data-scroll-target="#vuelos-live">
                     <i class="bi bi-search me-2"></i> Consultar vuelo
                   </a>
-                  <a href="#transporte" class="btn btn-bjx-gold btn-lg px-4">
+                  <button type="button" class="btn btn-bjx-gold btn-lg px-4" data-bs-toggle="modal" data-bs-target="#redirectConfirmModal" data-redirect-url="https://www.aeropuerto-guanajuato.taxi/" data-redirect-title="Reservar Traslado VIP">
                     <i class="bi bi-car-front-fill me-2"></i> Reservar Transporte
-                  </a>
+                  </button>
                 </div>
               </div>
 
@@ -572,7 +572,7 @@
         <!-- ESTACIONAMIENTO -->
         <section id="estacionamiento" class="bjx-section bjx-section--white">
           <div class="container-fluid px-lg-5">
-            <div class="row align-items-center g-5">
+            <div class="row align-items-center g-md-5">
               <div class="col-lg-6">
                 <div class="section-heading mb-4">
                   <span class="section-heading__eyebrow">Resguardo Vehicular</span>
@@ -669,9 +669,9 @@
                   <p class="vip-cta__text mb-0">Un chofer asignado le esperará en la zona de llegadas internacionales o nacionales para su traslado directo a León, Guanajuato, San Miguel de Allende o Irapuato.</p>
                 </div>
                 <div class="col-lg-4 text-lg-end">
-                  <a href="https://www.aeropuerto-guanajuato.taxi/" target="_blank" rel="noopener" class="btn btn-warning btn-lg fw-bold px-4">
+                  <button type="button" class="btn btn-warning btn-lg fw-bold px-4" data-bs-toggle="modal" data-bs-target="#redirectConfirmModal" data-redirect-url="https://www.aeropuerto-guanajuato.taxi/" data-redirect-title="Reservar Traslado VIP">
                     Reservar Traslado <i class="bi bi-arrow-right ms-1"></i>
-                  </a>
+                  </button>
                 </div>
               </div>
             </div>
@@ -1021,7 +1021,7 @@
                   </strong>
                   <div id="faq8" class="accordion-collapse collapse" data-bs-parent="#accordionFAQ">
                     <div class="accordion-body text-secondary">
-                      Puedes reservar traslados desde y hacia el aeropuerto a través de <a href="https://www.aeropuerto-guanajuato.taxi/" target="_blank" class="fw-semibold text-primary">https://www.aeropuerto-guanajuato.taxi/</a>, un proveedor de servicios que ofrece transporte autorizado a diversos destinos incluyendo León, Guanajuato, San Miguel de Allende e Irapuato.
+                      Puedes reservar traslados desde y hacia el aeropuerto a través de <button type="button" class="btn btn-link p-0 fw-semibold text-primary text-decoration-none" data-bs-toggle="modal" data-bs-target="#redirectConfirmModal" data-redirect-url="https://www.aeropuerto-guanajuato.taxi/" data-redirect-title="Reservar un Traslado">aeropuerto-guanajuato.taxi</button>, un proveedor de servicios que ofrece transporte autorizado a diversos destinos incluyendo León, Guanajuato, San Miguel de Allende e Irapuato.
                     </div>
                   </div>
                 </div>
@@ -1104,6 +1104,31 @@
       </footer>
     </div>
 
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- MODAL DE CONFIRMACIÓN DE REDIRECCIÓN EXTERNA                           -->
+  <!-- ====================================================================== -->
+  <div class="modal fade" id="redirectConfirmModal" tabindex="-1" aria-labelledby="redirectConfirmLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg">
+        <div class="modal-header bg-warning text-dark">
+          <strong class="modal-title h5 mb-0 d-block" id="redirectConfirmLabel">
+            <i class="bi bi-box-arrow-up-right me-2"></i> <span id="redirectTitle">Redirección Externa</span>
+          </strong>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body text-secondary p-4">
+          <p class="mb-0">
+            Serás redirigido a un sitio web externo. Este es un servicio de terceros y no es operado por el aeropuerto. ¿Deseas continuar?
+          </p>
+        </div>
+        <div class="modal-footer bg-light">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-warning btn-sm" id="confirmRedirectBtn">Sí, Continuar</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- ====================================================================== -->
@@ -1215,7 +1240,6 @@
 
       // Convertidor de Divisas - USD a MXN
       function fetchExchangeRate() {
-        // Usando exchangerate.host (gratis, sin límites mensuales)
         fetch('https://api.exchangerate.host/latest?base=USD&symbols=MXN')
           .then(response => response.json())
           .then(data => {
@@ -1223,7 +1247,6 @@
               const rate = data.rates.MXN;
               const rateValue = rate.toFixed(2);
               
-              // Actualizar elementos del DOM
               const mxnValueEl = document.getElementById('mxn-value');
               const updateTimeEl = document.getElementById('update-time');
               
@@ -1237,7 +1260,6 @@
                 updateTimeEl.innerHTML = timeString;
               }
               
-              // Guardar en localStorage con timestamp (cache por 1 hora)
               localStorage.setItem('usdMxnRate', JSON.stringify({
                 rate: rate,
                 timestamp: Date.now()
@@ -1246,7 +1268,6 @@
           })
           .catch(error => {
             console.log('Error en API de tipos de cambio, usando datos en caché');
-            // Intentar usar datos en caché si están disponibles
             const cached = localStorage.getItem('usdMxnRate');
             if (cached) {
               const data = JSON.parse(cached);
@@ -1265,9 +1286,65 @@
           });
       }
 
-      // Obtener tipo de cambio al cargar la página y cada 30 minutos
       fetchExchangeRate();
-      setInterval(fetchExchangeRate, 1800000); // 30 minutos en milisegundos
+      setInterval(fetchExchangeRate, 1800000);
+
+      // Cerrar sidebar en móvil usando el mismo botón cerrar nativo de Bootstrap
+      const sidebarLinks = document.querySelectorAll('.sidebar__nav .nav-link');
+      const offcanvasElement = document.getElementById('sidebarBJX');
+      const closeBtn = offcanvasElement ? offcanvasElement.querySelector('[data-bs-dismiss="offcanvas"]') : null;
+
+      if (offcanvasElement && closeBtn) {
+        sidebarLinks.forEach(link => {
+          link.addEventListener('click', function () {
+            if (window.innerWidth < 992 && offcanvasElement.classList.contains('show')) {
+              closeBtn.click();
+            }
+          });
+        });
+      }
+
+      // Manejar scroll suave para botones de acción del hero sin cambiar URL
+      const scrollLinks = document.querySelectorAll('.scroll-link');
+      scrollLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          const targetId = this.getAttribute('data-scroll-target');
+          if (targetId) {
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+              targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }
+        });
+      });
+
+      // Handle external redirect confirmation modal
+      let currentRedirectUrl = '';
+      const redirectConfirmModal = document.getElementById('redirectConfirmModal');
+      const confirmRedirectBtn = document.getElementById('confirmRedirectBtn');
+      const redirectTitleSpan = document.getElementById('redirectTitle');
+
+      if (redirectConfirmModal) {
+        redirectConfirmModal.addEventListener('show.bs.modal', function(event) {
+          const button = event.relatedTarget;
+          currentRedirectUrl = button.getAttribute('data-redirect-url');
+          const redirectTitle = button.getAttribute('data-redirect-title') || 'Redirección Externa';
+          redirectTitleSpan.textContent = redirectTitle;
+        });
+      }
+
+      if (confirmRedirectBtn) {
+        confirmRedirectBtn.addEventListener('click', function() {
+          if (currentRedirectUrl) {
+            window.open(currentRedirectUrl, '_blank');
+            const modal = bootstrap.Modal.getInstance(redirectConfirmModal);
+            if (modal) {
+              modal.hide();
+            }
+          }
+        });
+      }
     });
   </script>
 

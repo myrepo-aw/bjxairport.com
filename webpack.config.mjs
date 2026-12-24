@@ -20,6 +20,10 @@ export default {
     clean: true,
   },
 
+  optimization: {
+    minimize: false,
+  },
+
   stats: 'errors-only',
 
   devServer: {
@@ -80,6 +84,7 @@ export default {
       template: './src/index.html',
       filename: 'index.html',
       inject: 'body',
+      minify: false,
     }),
 
     // Página en español -> docs/es/index.html
@@ -87,6 +92,7 @@ export default {
       template: './src/es/index.html',
       filename: 'es/index.html',
       inject: 'body',
+      minify: false,
     }),
 
     new MiniCssExtractPlugin({
