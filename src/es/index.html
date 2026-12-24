@@ -330,6 +330,27 @@
               <a href="https://bjxairport.com/" class="btn btn-outline-light py-1 px-2" id="lang-en" hreflang="en">EN</a>
             </div>
           </div>
+          
+          <!-- CONVERTIDOR DE DIVISAS -->
+          <div class="mt-3 pt-3 border-top border-white-20">
+            <div class="d-flex align-items-center justify-content-between">
+              <span class="small text-slate-400">Tipo de Cambio:</span>
+              <div class="text-end">
+                <div class="small text-white fw-semibold" id="currency-rate">
+                  <i class="bi bi-currency-dollar text-warning me-1"></i>
+                  <span id="rate-value">1 USD</span>
+                </div>
+                <div class="small text-slate-300" id="rate-mxn">
+                  <i class="bi bi-currency-exchange text-info"></i>
+                  <span id="mxn-value">≈ -- MXN</span>
+                </div>
+                <div class="small text-slate-500 mt-1" id="rate-timestamp">
+                  <i class="bi bi-clock-history"></i>
+                  <span id="update-time">Cargando...</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
       </div>
@@ -764,11 +785,11 @@
                   <hr class="my-3">
                   <h4 class="h6 fw-bold mb-2">Distancias Principales:</h4>
                   <ul class="list-unstyled small text-secondary d-flex flex-column gap-2 mb-4">
-                    <li><i class="bi bi-arrow-right-short text-primary"></i> <span class="fw-semibold text-dark">Silao Centro:</span> 15 km (15 min)</li>
-                    <li><i class="bi bi-arrow-right-short text-primary"></i> <span class="fw-semibold text-dark">León:</span> 25 km (25 min)</li>
-                    <li><i class="bi bi-arrow-right-short text-primary"></i> <span class="fw-semibold text-dark">Guanajuato Capital:</span> 32 km (30 min)</li>
-                    <li><i class="bi bi-arrow-right-short text-primary"></i> <span class="fw-semibold text-dark">Irapuato:</span> 42 km (35 min)</li>
-                    <li><i class="bi bi-arrow-right-short text-primary"></i> <span class="fw-semibold text-dark">San Miguel de Allende:</span> 95 km (1h 15 min)</li>
+                    <li><i class="bi bi-arrow-right-short text-primary"></i> <span class="fw-semibold text-dark">Silao Centro:</span> 10 km (15 min)</li>
+                    <li><i class="bi bi-arrow-right-short text-primary"></i> <span class="fw-semibold text-dark">León:</span> 25 - 40 km (35 - 60 min)</li>
+                    <li><i class="bi bi-arrow-right-short text-primary"></i> <span class="fw-semibold text-dark">Guanajuato Capital:</span> 32 km (40 min)</li>
+                    <li><i class="bi bi-arrow-right-short text-primary"></i> <span class="fw-semibold text-dark">Irapuato:</span> 47 km (45 min)</li>
+                    <li><i class="bi bi-arrow-right-short text-primary"></i> <span class="fw-semibold text-dark">San Miguel de Allende:</span> 95 km (2 hrs)</li>
                   </ul>
                   <a href="https://www.openstreetmap.org/?mlat=20.985547&mlon=-101.479064#map=15/20.985547/-101.479064" 
                      target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm w-100">
@@ -1183,6 +1204,62 @@
           });
         });
       }
+
+      // Convertidor de Divisas - USD a MXN
+      function fetchExchangeRate() {
+        // Usando exchangerate.host (gratis, sin límites mensuales)
+        fetch('https://api.exchangerate.host/latest?base=USD&symbols=MXN')
+          .then(response => response.json())
+          .then(data => {
+            if (data.rates && data.rates.MXN) {
+              const rate = data.rates.MXN;
+              const rateValue = rate.toFixed(2);
+              
+              // Actualizar elementos del DOM
+              const mxnValueEl = document.getElementById('mxn-value');
+              const updateTimeEl = document.getElementById('update-time');
+              
+              if (mxnValueEl) {
+                mxnValueEl.innerHTML = `≈ $${rateValue} MXN`;
+              }
+              
+              if (updateTimeEl) {
+                const now = new Date();
+                const timeString = now.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+                updateTimeEl.innerHTML = timeString;
+              }
+              
+              // Guardar en localStorage con timestamp (cache por 1 hora)
+              localStorage.setItem('usdMxnRate', JSON.stringify({
+                rate: rate,
+                timestamp: Date.now()
+              }));
+            }
+          })
+          .catch(error => {
+            console.log('Error en API de tipos de cambio, usando datos en caché');
+            // Intentar usar datos en caché si están disponibles
+            const cached = localStorage.getItem('usdMxnRate');
+            if (cached) {
+              const data = JSON.parse(cached);
+              const rateValue = data.rate.toFixed(2);
+              const mxnValueEl = document.getElementById('mxn-value');
+              const updateTimeEl = document.getElementById('update-time');
+              if (mxnValueEl) {
+                mxnValueEl.innerHTML = `≈ $${rateValue} MXN`;
+              }
+              if (updateTimeEl) {
+                const cachedTime = new Date(data.timestamp);
+                const timeString = cachedTime.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+                updateTimeEl.innerHTML = timeString;
+              }
+            }
+          });
+      }
+
+      // Obtener tipo de cambio al cargar la página y cada 30 minutos
+      fetchExchangeRate();
+      setInterval(fetchExchangeRate, 1800000); // 30 minutos en milisegundos
     });
   </script>
 
