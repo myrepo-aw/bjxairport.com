@@ -1120,7 +1120,7 @@
         </div>
         <div class="modal-body text-secondary p-4">
           <p class="mb-0">
-            You are about to be redirected to an external website. This is a third-party service and is not operated by the airport. Do you want to continue?
+            You are about to be redirected to an external website. This is a third-party service. Do you want to continue?
           </p>
         </div>
         <div class="modal-footer bg-light">
@@ -1347,9 +1347,13 @@
             const modal = bootstrap.Modal.getInstance(redirectConfirmModal);
             if (modal) {
               modal.hide();
-              // Ensure backdrop is removed
-              document.querySelectorAll('.modal-backdrop').forEach(el => el.remove());
-              document.body.style.overflow = '';
+              // Complete cleanup of modal overlay and scroll blocking
+              setTimeout(() => {
+                document.querySelectorAll('.modal-backdrop').forEach(el => el.remove());
+                document.body.classList.remove('modal-open');
+                document.body.style.overflow = 'auto';
+                document.body.style.paddingRight = '';
+              }, 150);
             }
           }
         });
