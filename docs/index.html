@@ -1347,6 +1347,9 @@
             const modal = bootstrap.Modal.getInstance(redirectConfirmModal);
             if (modal) {
               modal.hide();
+              // Ensure backdrop is removed
+              document.querySelectorAll('.modal-backdrop').forEach(el => el.remove());
+              document.body.style.overflow = '';
             }
           }
         });
