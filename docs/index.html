@@ -1022,7 +1022,7 @@
                   </strong>
                   <div id="faq8" class="accordion-collapse collapse" data-bs-parent="#accordionFAQ">
                     <div class="accordion-body text-secondary">
-                      You can book airport transfers through <button type="button" class="btn btn-link p-0 fw-semibold text-primary text-decoration-none" data-bs-toggle="modal" data-bs-target="#redirectConfirmModal" data-redirect-url="https://www.aeropuerto-guanajuato.taxi/" data-redirect-title="Book a Transfer">aeropuerto-guanajuato.taxi</button>, a service provider offering authorized transport to various destinations including León, Guanajuato, San Miguel de Allende, and Irapuato.
+                      You can book airport transfers through <a href="https://www.aeropuerto-guanajuato.taxi/" class="fw-semibold text-primary text-decoration-none redirect-external-link" data-redirect-title="Book a Transfer">aeropuerto-guanajuato.taxi</a>, a service provider offering authorized transport to various destinations including León, Guanajuato, San Miguel de Allende, and Irapuato.
                     </div>
                   </div>
                 </div>
@@ -1330,10 +1330,11 @@
       const confirmRedirectBtn = document.getElementById('confirmRedirectBtn');
       const redirectTitleSpan = document.getElementById('redirectTitle');
 
+      // Handle button/link clicks for modal redirect
       if (redirectConfirmModal) {
         redirectConfirmModal.addEventListener('show.bs.modal', function(event) {
           const button = event.relatedTarget;
-          currentRedirectUrl = button.getAttribute('data-redirect-url');
+          currentRedirectUrl = button.getAttribute('data-redirect-url') || button.getAttribute('href');
           const redirectTitle = button.getAttribute('data-redirect-title') || 'External Redirect';
           redirectTitleSpan.textContent = redirectTitle;
         });
@@ -1350,6 +1351,20 @@
           }
         });
       }
+
+      // Handle external redirect links (FAQ links with class redirect-external-link)
+      const externalLinks = document.querySelectorAll('.redirect-external-link');
+      externalLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          const redirectTitle = this.getAttribute('data-redirect-title') || 'External Redirect';
+          currentRedirectUrl = this.getAttribute('href');
+          redirectTitleSpan.textContent = redirectTitle;
+          
+          const modal = new bootstrap.Modal(redirectConfirmModal);
+          modal.show();
+        });
+      });
     });
   </script>
 

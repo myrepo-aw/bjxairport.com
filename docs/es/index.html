@@ -1021,7 +1021,7 @@
                   </strong>
                   <div id="faq8" class="accordion-collapse collapse" data-bs-parent="#accordionFAQ">
                     <div class="accordion-body text-secondary">
-                      Puedes reservar traslados desde y hacia el aeropuerto a través de <button type="button" class="btn btn-link p-0 fw-semibold text-primary text-decoration-none" data-bs-toggle="modal" data-bs-target="#redirectConfirmModal" data-redirect-url="https://www.aeropuerto-guanajuato.taxi/" data-redirect-title="Reservar un Traslado">aeropuerto-guanajuato.taxi</button>, un proveedor de servicios que ofrece transporte autorizado a diversos destinos incluyendo León, Guanajuato, San Miguel de Allende e Irapuato.
+                      Puedes reservar traslados desde y hacia el aeropuerto a través de <a href="https://www.aeropuerto-guanajuato.taxi/" class="fw-semibold text-primary text-decoration-none redirect-external-link" data-redirect-title="Reservar un Traslado">aeropuerto-guanajuato.taxi</a>, un proveedor de servicios que ofrece transporte autorizado a diversos destinos incluyendo León, Guanajuato, San Miguel de Allende e Irapuato.
                     </div>
                   </div>
                 </div>
@@ -1325,10 +1325,11 @@
       const confirmRedirectBtn = document.getElementById('confirmRedirectBtn');
       const redirectTitleSpan = document.getElementById('redirectTitle');
 
+      // Handle button/link clicks for modal redirect
       if (redirectConfirmModal) {
         redirectConfirmModal.addEventListener('show.bs.modal', function(event) {
           const button = event.relatedTarget;
-          currentRedirectUrl = button.getAttribute('data-redirect-url');
+          currentRedirectUrl = button.getAttribute('data-redirect-url') || button.getAttribute('href');
           const redirectTitle = button.getAttribute('data-redirect-title') || 'Redirección Externa';
           redirectTitleSpan.textContent = redirectTitle;
         });
@@ -1345,6 +1346,20 @@
           }
         });
       }
+
+      // Handle external redirect links (FAQ links with class redirect-external-link)
+      const externalLinks = document.querySelectorAll('.redirect-external-link');
+      externalLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          const redirectTitle = this.getAttribute('data-redirect-title') || 'Redirección Externa';
+          currentRedirectUrl = this.getAttribute('href');
+          redirectTitleSpan.textContent = redirectTitle;
+          
+          const modal = new bootstrap.Modal(redirectConfirmModal);
+          modal.show();
+        });
+      });
     });
   </script>
 
