@@ -656,22 +656,24 @@ html {
       left: 0;
       z-index: 1030;
       height: 100vh;
+      height: 100dvh;
     }
 
-    // En mobile, permitir scroll en el contenido del offcanvas
-    @media (max-width: 991.98px) {
-      &.offcanvas {
-        overflow-y: auto;
-        
-        .offcanvas-header {
-          flex-shrink: 0;
-        }
-        
-        .sidebar__content {
-          overflow-y: auto;
-          max-height: calc(100vh - 70px); // Altura del offcanvas header
-        }
-      }
+    // Columna flex: el contenido ocupa el espacio disponible y hace scroll si no cabe
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    .offcanvas-header {
+      flex-shrink: 0;
+    }
+
+    .sidebar__content {
+      flex: 1 1 auto;
+      min-height: 0;
+      height: auto !important; // Anula h-100 para permitir el scroll interno
+      overflow-y: auto;
+      overscroll-behavior: contain;
     }
   }
   
